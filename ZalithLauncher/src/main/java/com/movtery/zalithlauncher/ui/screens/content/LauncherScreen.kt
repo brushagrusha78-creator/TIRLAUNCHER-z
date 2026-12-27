@@ -37,6 +37,7 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
+import androidx.compose.material3.FilledIconButton
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.LinearProgressIndicator
@@ -96,7 +97,6 @@ import com.movtery.zalithlauncher.ui.components.BackgroundCard
 import com.movtery.zalithlauncher.ui.components.CutoutBox
 import com.movtery.zalithlauncher.ui.components.MarqueeText
 import com.movtery.zalithlauncher.ui.components.PetModelView
-import com.movtery.zalithlauncher.ui.components.ScalingIconButton
 import com.movtery.zalithlauncher.ui.components.animated
 import com.movtery.zalithlauncher.ui.components.rememberAnimatedContext
 import com.movtery.zalithlauncher.ui.guide.GuideKeys
@@ -161,9 +161,44 @@ fun LauncherScreen(
             if (!isVisible) dragState.onDragCancel()
         }
 
+        Row(modifier = Modifier.fillMaxSize()) {
+        // Боковая кнопка «Играть»
+        Column(
+            modifier = Modifier
+                .fillMaxHeight()
+                .width(112.dp)
+                .padding(bottom = 16.dp),
+            horizontalAlignment = Alignment.CenterHorizontally,
+            verticalArrangement = Arrangement.Bottom
+        ) {
+            FilledIconButton(
+                modifier = Modifier.size(80.dp),
+                onClick = {
+                    if (VersionsManager.currentVersion.value != null) {
+                        onLaunchGame(null)
+                    } else {
+                        backStackViewModel.mainScreen.navigateTo(NormalNavKey.VersionsManager)
+                    }
+                }
+            ) {
+                Icon(
+                    modifier = Modifier.size(48.dp),
+                    painter = painterResource(R.drawable.ic_play_arrow_filled),
+                    contentDescription = stringResource(R.string.main_launch_game)
+                )
+            }
+            Text(
+                modifier = Modifier.padding(top = 8.dp),
+                text = "TIRlauncher",
+                maxLines = 1,
+                style = MaterialTheme.typography.titleSmall
+            )
+        }
+
         BoxWithConstraints(
             modifier = Modifier
-                .fillMaxSize()
+                .weight(1f)
+                .fillMaxHeight()
                 .onGloballyPositioned { coordinates ->
                     dragState.parentOrigin = coordinates.positionInRoot()
                 }
@@ -262,6 +297,7 @@ fun LauncherScreen(
                     )
                 }
             }
+        }
         }
     }
 }
@@ -494,18 +530,6 @@ private fun VersionsContent(
                 }
             }
 
-            // 启动游戏按钮
-            ScalingIconButton(
-                modifier = Modifier.padding(end = 8.dp),
-                onClick = {
-                    onLaunchGame(null)
-                }
-            ) {
-                Icon(
-                    painter = painterResource(R.drawable.ic_play_arrow_filled),
-                    contentDescription = stringResource(R.string.main_launch_game),
-                )
-            }
         }
     }
 }
