@@ -29,7 +29,7 @@ import java.util.zip.ZipInputStream
 import java.util.zip.ZipOutputStream
 
 /** Номер этой сборки. Перед новым релизом увеличьте на 1 и сделайте релиз с таким же тегом */
-private const val TIR_VERSION = 3
+private const val TIR_VERSION = 4
 private const val TIR_REPO = "brushagrusha78-creator/TIRLAUNCHER-z"
 
 // ---------- Обновление ----------
