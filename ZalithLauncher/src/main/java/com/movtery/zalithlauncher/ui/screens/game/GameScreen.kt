@@ -746,23 +746,19 @@ fun GameScreen(
             )
         }
 
-        GameInfoBox(
-            modifier = Modifier
-                .align(Alignment.Center)
-                .padding(all = 16.dp),
-            versionName = version.getVersionName(),
-            versionInfo = version.getVersionInfo()?.getInfoString(),
-            renderer = version.rendererInfo,
-            visible = showGameInfo,
-            onClose = onInfoBoxClose
-        )
-
         LogBox(
             enableLog = !viewModel.isEditingLayout && logState.value,
             onClose = {
                 onLogStateChange(LogState.CLOSE)
             },
             modifier = Modifier.fillMaxSize()
+        )
+
+        // Экран запуска TIRlauncher
+        com.movtery.zalithlauncher.ui.screens.content.TirLaunchScreen(
+            visible = showGameInfo,
+            versionName = version.getVersionName(),
+            onHide = onInfoBoxClose
         )
 
         GameMenuSubscreen(
